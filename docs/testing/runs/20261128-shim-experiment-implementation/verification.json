@@ -1,0 +1,53 @@
+[
+  {
+    "name": "policy-final",
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts/shim-experiment/tests",
+      "-v"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "shell-syntax",
+    "argv": [
+      "/bin/bash",
+      "-n",
+      "scripts/shim-experiment/run.sh",
+      "scripts/shim-experiment/payload.sh",
+      "scripts/bounded-runner/policy.sh"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "prefix-policy",
+    "argv": [
+      "/bin/bash",
+      "-c",
+      "source scripts/bounded-runner/policy.sh; br_prefix_allowed shim-experiment && ! br_prefix_allowed arbitrary-experiment"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "diff-check",
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0
+  },
+  {
+    "name": "python-ast",
+    "exitCode": 0
+  },
+  {
+    "name": "core-manifest-integrity",
+    "exitCode": 0
+  }
+]

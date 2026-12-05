@@ -1,0 +1,111 @@
+[
+  {
+    "case": "control-tests",
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts/shim-experiment/tests",
+      "-v"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  },
+  {
+    "case": "syntax-run.sh",
+    "argv": [
+      "/bin/bash",
+      "-n",
+      "scripts/shim-experiment/run.sh"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  },
+  {
+    "case": "syntax-payload.sh",
+    "argv": [
+      "/bin/bash",
+      "-n",
+      "scripts/shim-experiment/payload.sh"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  },
+  {
+    "case": "syntax-policy.sh",
+    "argv": [
+      "/bin/bash",
+      "-n",
+      "scripts/bounded-runner/policy.sh"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  },
+  {
+    "case": "default-final",
+    "argv": [
+      "/bin/bash",
+      "scripts/shim-experiment/run.sh"
+    ],
+    "exitCode": 70,
+    "expectedExit": 70,
+    "passed": true
+  },
+  {
+    "case": "wrong-host-final",
+    "argv": [
+      "/bin/bash",
+      "scripts/shim-experiment/run.sh",
+      "--enable-experiment",
+      "--plugin",
+      "shim-serial-fixture@1.0.0",
+      "--host",
+      "0.2.2"
+    ],
+    "exitCode": 70,
+    "expectedExit": 70,
+    "passed": true
+  },
+  {
+    "case": "enabled-final",
+    "argv": [
+      "/bin/bash",
+      "scripts/shim-experiment/run.sh",
+      "--enable-experiment",
+      "--plugin",
+      "shim-serial-fixture@1.0.0",
+      "--host",
+      "0.2.2-rc.1"
+    ],
+    "exitCode": 70,
+    "expectedExit": 70,
+    "passed": true,
+    "preflight": "/root/dsh-ecosystem-spec/projects/dsh-compat-platform/docs/testing/runs/shim-preflight-UVQtKdAt"
+  },
+  {
+    "case": "diff-final",
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0,
+    "expectedExit": 0,
+    "passed": true
+  },
+  {
+    "case": "python-static-parse",
+    "passed": true
+  },
+  {
+    "case": "core-manifest-integrity",
+    "passed": true
+  }
+]

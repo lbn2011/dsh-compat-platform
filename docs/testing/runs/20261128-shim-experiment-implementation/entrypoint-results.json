@@ -1,0 +1,27 @@
+[
+  {
+    "case": "default",
+    "argv": [
+      "/bin/bash",
+      "scripts/shim-experiment/run.sh"
+    ],
+    "exitCode": 70,
+    "stdout": "",
+    "stderr": "shim experiment disabled/refused: use --enable-experiment --plugin shim-serial-fixture@1.0.0 --host 0.2.2-rc.1\n"
+  },
+  {
+    "case": "enabled",
+    "argv": [
+      "/bin/bash",
+      "scripts/shim-experiment/run.sh",
+      "--enable-experiment",
+      "--plugin",
+      "shim-serial-fixture@1.0.0",
+      "--host",
+      "0.2.2-rc.1"
+    ],
+    "exitCode": 70,
+    "stdout": "preflight_dir=/root/dsh-ecosystem-spec/projects/dsh-compat-platform/docs/testing/runs/shim-preflight-T55AN50O\n",
+    "stderr": ""
+  }
+]

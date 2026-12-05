@@ -1,3 +1,6 @@
+import { renderWorkbench, workbenchStyles } from './workbench-view.js'
+import { mountWorkbench, operationInput, requestOperation, shimPresentation, conflictCounts } from './workbench-browser.js'
+
 /**
  * page — the one HTML document this plugin serves.
  *
@@ -53,7 +56,7 @@ export function renderPage(envelopeRoutePath = '/compat-diagnostics/envelope') {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' ws:; img-src 'none'; form-action 'none'; base-uri 'none'">
-<title>兼容性诊断 · 只读</title>
+<title>插件工作台</title>
 <style>
 /* ── design tokens ─────────────────────────────────────────── */
 :root {
@@ -285,22 +288,25 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
 @media(prefers-reduced-motion:reduce){
   .card{transition:none;}
 }
+${workbenchStyles}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <div class="page-eyebrow">dsh-compat-platform</div>
-    <h1>兼容性诊断 · 只读</h1>
+    <h1>插件工作台</h1>
     <p class="muted">
-      本页只显示一份已经存在的 <code>dsh-compat-diagnose</code> 信封文件，
-      不会重新运行任何分析，也不会加载任何插件。
+      查看插件依赖、检查组合，或预演配置与版本变更。
     </p>
     <div class="claim">
       <strong>本页不对兼容性作出任何结论。</strong>
       <span class="literals"><code>certification: false</code> · <code>correlation: not-established</code></span>
     </div>
   </header>
+  ${renderWorkbench()}
+  <div data-view="legacy" hidden>
+  <h2>兼容性诊断 · 只读信封</h2>
 
   <section>
     <h2>信封信息</h2>
@@ -409,11 +415,12 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
       </details>
     </div>
   </section>
+  </div>
 </div>
 
 <footer>
   <div class="wrap">
-    只读视图：只呈现一份信封文件。未加载任何插件，未运行任何宿主，本页不做分析；
+    工作台显示来自当前配置和基线的证据。
     本页任何内容都不得被引用为兼容性、可加载性或认证结论。
     <code>certification: false</code> · <code>correlation: not-established</code>
   </div>
@@ -422,6 +429,8 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
 <script>
 (function () {
   'use strict';
+
+  if (document.querySelectorAll) (${mountWorkbench})(document, ${operationInput}, ${requestOperation}, ${shimPresentation}, ${conflictCounts});
 
   var ENVELOPE_URL = ${envelopeUrlLiteral};
 

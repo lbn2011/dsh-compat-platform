@@ -75,11 +75,11 @@ function readPathOption(value, field) {
  * @param {unknown} config - Raw plugin config.
  * @returns {{ envelopePath: string, pagePath: string, envelopeRoutePath: string }} Resolved settings.
  */
-export function readOptions(config) {
+export function readOptions(config = {}) {
   if (!isPlainRecord(config)) {
-    throw new TypeError(`${name}: config must be an object with an envelopePath`)
+    throw new TypeError(`${name}: config must be an object`)
   }
-  const envelopePath = resolve(process.cwd(), readPathFile(config.envelopePath))
+  const envelopePath = config.envelopePath === undefined ? null : resolve(process.cwd(), readPathFile(config.envelopePath))
   const pagePath = config.pagePath === undefined
     ? DEFAULT_PAGE_PATH
     : readPathOption(config.pagePath, 'pagePath')
@@ -169,7 +169,7 @@ async function handleEnvelope(settings, ctx, req, res) {
   if (gate === 'method') return refuseMethod(res)
   if (gate === 'authority') return refuseAuthority(res)
 
-  const result = await readEnvelope(settings.envelopePath)
+  const result = settings.envelopePath ? await readEnvelope(settings.envelopePath) : {ok: false, reason: 'ENVELOPE_MISSING'}
   if (!result.ok) {
     // Never a half-rendered document, never a stale body: the refusal names a
     // closed reason code and nothing about the filesystem.
@@ -189,12 +189,6 @@ async function handlePage(settings, ctx, req, res) {
   const gate = admitted(ctx, req)
   if (gate === 'method') return refuseMethod(res)
   if (gate === 'authority') return refuseAuthority(res)
-
-  // The page is served only when the envelope it names is actually servable.
-  // Answering the HTML while the JSON route refuses would produce a page whose
-  // script reports a failure the server already knew about.
-  const result = await readEnvelope(settings.envelopePath)
-  if (!result.ok) return writeJson(res, 503, refusalBody(result))
 
   const body = Buffer.from(renderPage(settings.envelopeRoutePath), 'utf8')
   res.writeHead(200, {
@@ -223,6 +217,7 @@ export function apply(ctx, config) {
   applyHostApi(ctx, {
     includeMessageText: isPlainRecord(config) && config.includeMessageText === true,
     repair: isPlainRecord(config) ? config.repair : undefined,
+    workbench: isPlainRecord(config?.workbench) ? config.workbench : undefined,
   })
 
   const settings = readOptions(config)

@@ -2,7 +2,7 @@
   "name": "dsh-compat-diagnostics-ui",
   "version": "0.1.0-draft.1",
   "type": "module",
-  "description": "Diagnostics host routes: displays one dsh-compat-diagnose envelope, a live conflict report, and repair preview/apply through dsh-compat-repair. One write path exists: repair-apply writes one allow-listed document inside the configured repair root, is off unless repair.applyEnabled is true, and needs an approval file in the configured approvalsDir (trusted as far as whoever can write that directory; approver is a label, not authentication).",
+  "description": "Embedded plugin diagnostics workbench with dependency analysis, profile snapshots, shim preferences and approval-gated document repair.",
   "engines": {
     "node": ">=24.9.0"
   },
@@ -38,10 +38,16 @@
     "url": "git+https://github.com/lbn2011/dsh-compat-platform.git"
   },
   "peerDependencies": {
+    "@dsh-compat/config-check": "0.1.0-draft.1",
+    "dsh-compat-platform": "0.1.0-draft.1",
+    "dsh-compat-spec": "0.1.0-draft.1",
     "dsh-compat-repair": "0.1.0-draft.1",
     "puppeteer-core": "^23.11.1"
   },
   "peerDependenciesMeta": {
+    "@dsh-compat/config-check": { "optional": true },
+    "dsh-compat-platform": { "optional": true },
+    "dsh-compat-spec": { "optional": true },
     "dsh-compat-repair": {
       "optional": true
     },

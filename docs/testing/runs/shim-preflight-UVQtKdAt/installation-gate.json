@@ -1,0 +1,9 @@
+{
+  "exemption": false,
+  "installed": false,
+  "kind": "exact-engines.dsh",
+  "requirement": "0.2.2-rc.1",
+  "runtime": "0.2.2-rc.1",
+  "scope": "local synthetic fixture admission only",
+  "status": "accepted"
+}

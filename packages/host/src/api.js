@@ -61,6 +61,7 @@
  * @module host-api
  */
 
+import { createWorkbenchContext } from './workbench/context.js'
 import { constants as fsConstants } from 'node:fs'
 import { open as openFile } from 'node:fs/promises'
 import { basename, isAbsolute, join as joinPath, resolve as resolvePath } from 'node:path'
@@ -82,6 +83,54 @@ import {
 
 /** Path of the snapshot endpoint, absolute below `/api`. */
 export const PAGE_SNAPSHOT_PATH = '/api/page-snapshot'
+export const WORKBENCH_PATH = '/api/workbench/operation'
+const WORKBENCH_OPERATIONS = new Set([
+  'analyze_dependencies', 'visualize_plugins', 'verify_rows', 'check_conflicts', 'audit_configuration', 'suggest_patch',
+  'simulate_combination', 'preset_compare', 'archive_snapshot', 'snapshot_history', 'diff_combinations', 'history_stats',
+  'check_upgrades', 'plan_upgrade', 'shim_list', 'shim_save', 'shim_experiment',
+])
+
+async function handleWorkbench(ctx, options, req) {
+  const reject = (status, error) => jsonResponse(status, { ok: false, error })
+  // The carrier validates authority, scheme, credentials and owner principal first. Its
+  // bridge uses an internal request URL, so browser Origin must match the admitted Host.
+  const origin = req.headers.get('origin')
+  if (origin !== null) {
+    let source
+    try { source = new URL(origin) } catch { return reject(403, 'FOREIGN_ORIGIN') }
+    const authority = req.headers.get('host') ?? new URL(req.url).host
+    if (source.origin !== origin || !['http:', 'https:'].includes(source.protocol) || source.host !== authority.toLowerCase()) {
+      return reject(403, 'FOREIGN_ORIGIN')
+    }
+  }
+  if (req.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') return reject(415, 'EXPECTED_JSON')
+  const body = await readJsonBody(req, 256 * 1024)
+  if (!body.ok) return reject(body.status, body.body.code)
+  if (!isRecord(body.value) || Object.keys(body.value).some(key => !['operation', 'input'].includes(key))) return reject(400, 'INVALID_ENVELOPE')
+  const { operation, input } = body.value
+  if (!WORKBENCH_OPERATIONS.has(operation) || !isRecord(input)) return reject(400, 'INVALID_OPERATION_OR_INPUT')
+  if (['context', 'profileDir', 'archiveRoot', 'shimExperimentEnabled', 'shimExperimentRoot', 'fetchRegistry'].some(key => Object.hasOwn(input, key))) return reject(400, 'SERVER_OWNED_INPUT')
+  try {
+    const context = await createWorkbenchContext(ctx, resolveService, options.workbench, operation)
+    if (Object.hasOwn(input, 'profileId') && input.profileId !== context.profileId) return reject(409, 'PROFILE_MISMATCH')
+    if (operation.startsWith('shim_')) {
+      context.rows = context.rows.filter(row => row.packageName && row.version)
+      const dispatch = options.dispatchShimOperation ?? (await import('./workbench/shim.js')).dispatchShimOperation
+      return jsonResponse(200, { ok: true, result: await dispatch(operation, input, context) })
+    }
+    if (resolveServiceByNames(ctx, CONFLICT_SERVICE_NAMES)) {
+      const report = await handleConflictReport(ctx, options)
+      if (report.ok) context.conflictReport = await report.json()
+    }
+    const dispatch = options.dispatchForgeOperation ?? (await import('./workbench/forge.js')).dispatchForgeOperation
+    return jsonResponse(200, { ok: true, result: await dispatch(operation, input, context) })
+  } catch (err) {
+    if (Number.isInteger(err?.statusCode) && err.statusCode >= 400 && err.statusCode <= 599 && /^[A-Z0-9_-]{1,96}$/i.test(err.code)) {
+      return reject(err.statusCode, err.code)
+    }
+    return reject(500, 'WORKBENCH_OPERATION_FAILED')
+  }
+}
 
 /** Path of the log endpoint, used by both the fetch route and the upgrade. */
 export const FRONTEND_LOG_PATH = '/api/frontend-log'
@@ -872,6 +921,13 @@ export function createHostApi(ctx, options = {}) {
       fetch: async (req) => handleRepairApply(settings, req),
     }))
     routes.repairApply = true
+
+    disposers.push(connection.fetch.register({
+      path: WORKBENCH_PATH,
+      methods: ['POST'],
+      requestBody: 'streaming',
+      fetch: req => handleWorkbench(ctx, options, req),
+    }))
   }
 
   // The upgrade is registered on the carrier only, and only when the same service

@@ -7,25 +7,7 @@ window.__ModuleLoader__.load({
 
 		var react = require('react')
 
-		// WHAT THIS FILE IS: the browser half of dsh-compat-diagnostics-ui, written
-		// by hand in the shape this installation's Web client loader expects
-		// (`window.__ModuleLoader__.load({ id, factory })`). There is no build step:
-		// the repository ships the same bytes the browser executes.
-		//
-		// WHAT IT ADDS: one Settings section that frames the read-only route this
-		// package's host half already serves. Framing rather than re-rendering keeps
-		// exactly one renderer of the envelope, so the page and the panel can never
-		// disagree about what the evidence says.
-		//
-		// WHAT IT DOES NOT DO: no remote API, no command, no write, no file read. If
-		// the host route refuses, the frame shows that refusal; this module cannot
-		// paper over it.
-		//
-		// SLOT: `settings.section` is the section list of the settings dialog. The
-		// `slots` client service itself comes from the core client runtime
-		// (@deepseek-ai/dsh-cordis-client-runner), not from a plugin package, so it is
-		// named in `inject` below but not in the manifest's dsh.client.inject list.
-
+		// The sidebar and Settings frame the same host-rendered workbench.
 		var NS = 'compat-diagnostics'
 		var PAGE_URL = '/compat-diagnostics'
 
@@ -36,7 +18,7 @@ window.__ModuleLoader__.load({
 		function Panel() {
 			return react.createElement('iframe', {
 				src: PAGE_URL,
-				title: '\u517c\u5bb9\u6027\u8bca\u65ad\uff08\u53ea\u8bfb\uff09',
+				title: '插件工作台',
 				loading: 'lazy',
 				referrerPolicy: 'no-referrer',
 				style: {
@@ -64,6 +46,14 @@ window.__ModuleLoader__.load({
 					},
 					Panel
 				)
+			})
+			ctx.slots.inject('main', function () {
+				return ctx.slots.register({ name: 'main', key: NS }, Panel)
+			})
+			ctx.slots.inject('sidebar.panellist', function () {
+				return ctx.slots.register({ name: 'sidebar.panellist', id: NS, label: '插件工作台', order: 200 }, function Icon() {
+					return react.createElement('span', { 'aria-hidden': true }, '▦')
+				})
 			})
 		}
 

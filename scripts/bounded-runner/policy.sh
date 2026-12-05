@@ -17,13 +17,13 @@ readonly -a BR_UNIT_FAMILIES=(
   'driver-config-contract-batch-*' 'analyzer-test-script-batch-*'
   'profile-export-real-*' 'profile-export-main-unit-*' 'profile-export-unit-*'
   'profile-export-unit-split-*' 'profile-export-orchestration-unit-split-*'
-  'snapshot-compare-*' 'combined-report-*'
+  'snapshot-compare-*' 'combined-report-*' 'shim-experiment-*'
   'hbl-*' 'tkl-*' 'harbor-*' 'lfx-*' 'rbk-*' 'tkb-*' 'cpy-*' 'exc-*' 'acq-*'
   'p0-*' 'acc-*' 'admission-*'
 )
 br_prefix_allowed() {
   case "$1" in
-    profile-dump-batch|config-check-batch|diagnose-batch|dependency-shape-batch|correspondence|correspondence-batch|repair-plan-batch|diagnose-real-wiring|diagnostics-gui|diagnostics-gui-run|profile-dump-retained-export|profile-dump-install|package-install|trusted-extraction-batch|trusted-extraction-hang|spec-test-batch|second-version-baseline|second-version-observe|second-install-tree|host-api-batch|lifecycle-bootstrap-batch|asset-proxy-batch|conflict-arbiter-batch|integration-batch|e2-chrome-batch) return 0;;
+    profile-dump-batch|config-check-batch|diagnose-batch|dependency-shape-batch|correspondence|correspondence-batch|repair-plan-batch|diagnose-real-wiring|diagnostics-gui|diagnostics-gui-run|profile-dump-retained-export|profile-dump-install|package-install|trusted-extraction-batch|trusted-extraction-hang|spec-test-batch|second-version-baseline|second-version-observe|second-install-tree|host-api-batch|lifecycle-bootstrap-batch|asset-proxy-batch|conflict-arbiter-batch|integration-batch|e2-chrome-batch|shim-experiment) return 0;;
     *) return 1;;
   esac
 }

@@ -5,11 +5,15 @@ envelope on the composition's own `webServer` service, plus diagnostic API route
 (page snapshot, frontend log, conflict report, repair preview/apply). It analyses
 nothing itself.
 
-**It has exactly one write path:** `POST /api/repair-apply`, which rewrites one
-allow-listed document inside the configured `repair.root` (keeping a `.before`
-copy). That route is off unless `repair.applyEnabled` is `true`, and it applies
-only a plan whose approval file an operator has put into `repair.approvalsDir`.
-Every other route reads only. See [Repair routes and their trust boundary](#repair-routes-and-their-trust-boundary).
+`POST /api/repair-apply` rewrites one allow-listed document inside `repair.root` and keeps a `.before` copy. It requires `repair.applyEnabled` and an operator-supplied approval file in `repair.approvalsDir`. See [repair routes and their trust boundary](#repair-routes-and-their-trust-boundary).
+
+The Settings workbench uses the authenticated `POST /api/workbench/operation` route. Archive operations write profile-owned history. Saving a shim choice writes the profile's `.workbench-shim/preferences.sqlite` with a revision check. Only a host-verified persistent entry with an exact package, version and adapter match offers this choice. A saved preference has no active-generation receipt on DSH `0.2.2-rc.1`. A user-requested upgrade lookup sends bounded package-name queries to `https://registry.npmjs.org/`.
+
+### Provisioning the optional fixture experiment
+
+The host package distributes its `src/` modules and README. Operators who want the fixed experiment must separately provision the reviewed platform runner tree, sibling `dsh-plugin-kit` and `dsh-compat-spec` inputs in their documented workspace layout, and the pinned Node and DSH runtime. Configure `workbench.shimExperimentRoot` with the platform tree's canonical absolute path, then set `workbench.shimExperimentEnabled: true`. Both settings are server-owned. Prepare `docs/testing/runs` in the platform tree with space for private evidence and maintain the shared acceptance lock defined by the bounded runner policy. Use root or service-account ownership for the reviewed files and their ancestor directories, with group and other write access disabled. Ensure other projects and users cannot edit those inputs.
+
+The Settings availability check inspects runner and fixture files. A confirmed request starts preflight. Only the job can verify its task-specific CPU, memory, process and wall limits before launching the fixed off/on arms. The runner writes preflight and run evidence under `docs/testing/runs`. See the [experiment requirements](../../scripts/shim-experiment/README.md) and [current verification ledger](../../docs/testing/2026-11-30-workbench-shim.md). The November 30 workbench has static checks only. The executed counts below concern previous diagnostic routes.
 
 Status: **EXECUTED** — earlier rounds on 2026-11-08 (second green, 15/15 tests,
 seven HTTP assertions) and a later bounded round on 2026-11-11 covering the

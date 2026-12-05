@@ -1,0 +1,33 @@
+{
+  "node": {
+    "required": "v26.13.1",
+    "execution": "not started: task-envelope refusal"
+  },
+  "packages": {
+    "host": {
+      "name": "@deepseek-ai/dsh",
+      "version": "0.2.2-rc.1",
+      "path": "/usr/local/lib/node_modules/@deepseek-ai/dsh/package.json"
+    },
+    "driver": {
+      "name": "dsh-plugin-kit-test-driver",
+      "version": "0.1.0-draft.1",
+      "path": "/root/dsh-ecosystem-spec/projects/dsh-plugin-kit/packages/test-driver/package.json"
+    },
+    "shim": {
+      "name": "@dsh-compat/shim",
+      "version": "0.1.0",
+      "path": "/root/dsh-ecosystem-spec/projects/dsh-compat-spec/research/compat-shim/package.json"
+    },
+    "fixture": {
+      "name": "shim-serial-fixture",
+      "version": "1.0.0",
+      "path": "/root/dsh-ecosystem-spec/projects/dsh-compat-platform/scripts/shim-experiment/fixture/package.json"
+    }
+  },
+  "repositories": {
+    "/root/dsh-ecosystem-spec/projects/dsh-compat-platform": "77530f15ac05afdbc201a36628bebe39bac7217f",
+    "/root/dsh-ecosystem-spec/projects/dsh-plugin-kit": "3d727dee9881c63775fe220b096b9ea468747b53",
+    "/root/dsh-ecosystem-spec/projects/dsh-compat-spec": "aa94996ee782c27ae29c084262d73e34219c37d1"
+  }
+}

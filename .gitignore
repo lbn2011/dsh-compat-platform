@@ -16,3 +16,14 @@ coverage/
 # README stays here; the original run directories are not committed.
 docs/testing/runs/*
 !docs/testing/runs/README.md
+
+# Explicit single-plugin shim task requires its raw refusal/test records here.
+# Retain only these completed implementation/preflight records, not future runs.
+!docs/testing/runs/20261128-shim-experiment-implementation/
+!docs/testing/runs/20261128-shim-experiment-implementation/**
+!docs/testing/runs/shim-preflight-T55AN50O/
+!docs/testing/runs/shim-preflight-T55AN50O/**
+!docs/testing/runs/shim-preflight-lUkJtV9S/
+!docs/testing/runs/shim-preflight-lUkJtV9S/**
+!docs/testing/runs/shim-preflight-UVQtKdAt/
+!docs/testing/runs/shim-preflight-UVQtKdAt/**

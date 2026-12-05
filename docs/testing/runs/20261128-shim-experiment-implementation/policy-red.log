@@ -1,0 +1,93 @@
+test_arbitrary_plugin_and_host_are_refused (test_policy.PolicyTests.test_arbitrary_plugin_and_host_are_refused) ... FAIL
+test_default_is_disabled (test_policy.PolicyTests.test_default_is_disabled) ... FAIL
+test_environment_is_replaced_not_inherited (test_policy.PolicyTests.test_environment_is_replaced_not_inherited) ... FAIL
+test_gate_accepts_only_fixed_manifest_on_pinned_host (test_policy.PolicyTests.test_gate_accepts_only_fixed_manifest_on_pinned_host) ... FAIL
+test_hard_limits_require_all_task_controllers (test_policy.PolicyTests.test_hard_limits_require_all_task_controllers) ... FAIL
+test_mounts_are_individual_allowlisted_files (test_policy.PolicyTests.test_mounts_are_individual_allowlisted_files) ... FAIL
+test_refuses_unrecognized_cgroup_or_missing_proof (test_policy.PolicyTests.test_refuses_unrecognized_cgroup_or_missing_proof) ... FAIL
+test_sandbox_plan_has_only_file_binds_and_all_namespaces (test_policy.PolicyTests.test_sandbox_plan_has_only_file_binds_and_all_namespaces) ... FAIL
+
+======================================================================
+FAIL: test_arbitrary_plugin_and_host_are_refused (test_policy.PolicyTests.test_arbitrary_plugin_and_host_are_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/dsh-ecosystem-spec/projects/dsh-compat-platform/scripts/shim-experiment/tests/test_policy.py", line 27, in test_arbitrary_plugin_and_host_are_refused
+    p = implementation()
+  File "/root/dsh-ecosystem-spec/projects/dsh-compat-platform/scripts/shim-experiment/tests/test_policy.py", line 12, in implementation
+    raise AssertionError('missing fail-closed shim experiment policy')
+AssertionError: missing fail-closed shim experiment policy
+
+======================================================================
+FAIL: test_default_is_disabled (test_policy.PolicyTests.test_default_is_disabled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/dsh-ecosystem-spec/projects/dsh-compat-platform/scripts/shim-experiment/tests/test_policy.py", line 22, in test_default_is_disabled
+    p = implementation()
+  File "/root/dsh-ecosystem-spec/projects/dsh-compat-platform/scripts/shim-experiment/tests/test_policy.py", line 12, in implementation
+    raise AssertionError('missing fail-closed shim experiment policy')
+AssertionError: missing fail-closed shim experiment policy
+
+======================================================================
+FAIL: test_environment_is_replaced_not_inherited (test_policy.PolicyTests.test_environment_is_replaced_not_inherited)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/dsh-ecosystem-spec/projects/dsh-compat-platform/scripts/shim-experiment/tests/test_policy.py", line 77, in test_environment_is_replaced_not_inherited
+    p = implementation()
+  File "/root/dsh-ecosystem-spec/projects/dsh-compat-platform/scripts/shim-experiment/tests/test_policy.py", line 12, in implementation
+    raise AssertionError('missing fail-closed shim experiment policy')
+AssertionError: missing fail-closed shim experiment policy
+
+======================================================================
+FAIL: test_gate_accepts_only_fixed_manifest_on_pinned_host (test_policy.PolicyTests.test_gate_accepts_only_fixed_manifest_on_pinned_host)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/dsh-ecosystem-spec/projects/dsh-compat-platform/scripts/shim-experiment/tests/test_policy.py", line 34, in test_gate_accepts_only_fixed_manifest_on_pinned_host
+    p = implementation()
+  File "/root/dsh-ecosystem-spec/projects/dsh-compat-platform/scripts/shim-experiment/tests/test_policy.py", line 12, in implementation
+    raise AssertionError('missing fail-closed shim experiment policy')
+AssertionError: missing fail-closed shim experiment policy
+
+======================================================================
+FAIL: test_hard_limits_require_all_task_controllers (test_policy.PolicyTests.test_hard_limits_require_all_task_controllers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/dsh-ecosystem-spec/projects/dsh-compat-platform/scripts/shim-experiment/tests/test_policy.py", line 46, in test_hard_limits_require_all_task_controllers
+    p = implementation()
+  File "/root/dsh-ecosystem-spec/projects/dsh-compat-platform/scripts/shim-experiment/tests/test_policy.py", line 12, in implementation
+    raise AssertionError('missing fail-closed shim experiment policy')
+AssertionError: missing fail-closed shim experiment policy
+
+======================================================================
+FAIL: test_mounts_are_individual_allowlisted_files (test_policy.PolicyTests.test_mounts_are_individual_allowlisted_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/dsh-ecosystem-spec/projects/dsh-compat-platform/scripts/shim-experiment/tests/test_policy.py", line 60, in test_mounts_are_individual_allowlisted_files
+    p = implementation()
+  File "/root/dsh-ecosystem-spec/projects/dsh-compat-platform/scripts/shim-experiment/tests/test_policy.py", line 12, in implementation
+    raise AssertionError('missing fail-closed shim experiment policy')
+AssertionError: missing fail-closed shim experiment policy
+
+======================================================================
+FAIL: test_refuses_unrecognized_cgroup_or_missing_proof (test_policy.PolicyTests.test_refuses_unrecognized_cgroup_or_missing_proof)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/dsh-ecosystem-spec/projects/dsh-compat-platform/scripts/shim-experiment/tests/test_policy.py", line 96, in test_refuses_unrecognized_cgroup_or_missing_proof
+    p = implementation()
+  File "/root/dsh-ecosystem-spec/projects/dsh-compat-platform/scripts/shim-experiment/tests/test_policy.py", line 12, in implementation
+    raise AssertionError('missing fail-closed shim experiment policy')
+AssertionError: missing fail-closed shim experiment policy
+
+======================================================================
+FAIL: test_sandbox_plan_has_only_file_binds_and_all_namespaces (test_policy.PolicyTests.test_sandbox_plan_has_only_file_binds_and_all_namespaces)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/dsh-ecosystem-spec/projects/dsh-compat-platform/scripts/shim-experiment/tests/test_policy.py", line 84, in test_sandbox_plan_has_only_file_binds_and_all_namespaces
+    p = implementation()
+  File "/root/dsh-ecosystem-spec/projects/dsh-compat-platform/scripts/shim-experiment/tests/test_policy.py", line 12, in implementation
+    raise AssertionError('missing fail-closed shim experiment policy')
+AssertionError: missing fail-closed shim experiment policy
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+FAILED (failures=8)

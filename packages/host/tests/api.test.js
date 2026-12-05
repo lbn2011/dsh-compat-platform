@@ -457,7 +457,7 @@ test('disposal removes every route and is idempotent', () => {
   const connection = fakeConnection();
   const server = fakeWebServer();
   const handle = createHostApi({ connection, webServer: server, on: () => () => {} });
-  assert.equal(connection.routes.length, 6);  // snapshot, log, conflict-report, repair-targets, repair-preview, repair-apply
+  assert.equal(connection.routes.length, 7);  // snapshot, log, conflict-report, three repair routes, workbench
   assert.equal(server.upgrades.length, 1);
   handle.dispose();
   handle.dispose();

@@ -72,7 +72,7 @@ test('the client half declares only the slots service and both client packages',
   assert.deepEqual(MANIFEST.dsh.client.inject, ['@deepseek-ai/dsh-client-ui-settings'])
 })
 
-test('apply registers one settings section and nothing else', () => {
+test('apply registers workbench settings and a matched sidebar/main pair', () => {
   const { exports } = loadBundle()
   const injected = []
   const registered = []
@@ -89,8 +89,10 @@ test('apply registers one settings section and nothing else', () => {
     },
   }
   exports.apply(ctx)
-  assert.deepEqual(injected, ['settings.section'])
-  assert.equal(registered.length, 1)
+  assert.deepEqual(injected, ['settings.section', 'main', 'sidebar.panellist'])
+  assert.equal(registered.length, 3)
+  assert.equal(registered[1].descriptor.key, registered[2].descriptor.id)
+  assert.equal(registered[1].component, exports.Panel)
   const { descriptor, component } = registered[0]
   assert.equal(descriptor.name, 'settings.section')
   assert.equal(descriptor.id, 'compat-diagnostics')
@@ -105,7 +107,7 @@ test('the panel frames the host route instead of rendering data itself', () => {
   assert.equal(element.type, 'iframe')
   assert.equal(element.props.src, '/compat-diagnostics')
   assert.equal(element.props.referrerPolicy, 'no-referrer')
-  assert.equal(element.props.title, '兼容性诊断（只读）')
+  assert.equal(element.props.title, '插件工作台')
 })
 
 test('the client half cannot fetch, spawn, or read a file', () => {

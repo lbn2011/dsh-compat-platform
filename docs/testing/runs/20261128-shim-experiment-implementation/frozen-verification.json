@@ -1,0 +1,120 @@
+{
+  "checks": [
+    {
+      "label": "frozen-control-tests",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/shim-experiment/tests",
+        "-v"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "label": "frozen-shell-0",
+      "argv": [
+        "bash",
+        "-n",
+        "scripts/shim-experiment/run.sh"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "label": "frozen-shell-1",
+      "argv": [
+        "bash",
+        "-n",
+        "scripts/shim-experiment/payload.sh"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "label": "frozen-shell-2",
+      "argv": [
+        "bash",
+        "-n",
+        "scripts/bounded-runner/policy.sh"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "label": "python-ast",
+      "passed": true
+    },
+    {
+      "label": "core-manifest",
+      "passed": true
+    },
+    {
+      "label": "frozen-diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "label": "local-document-links",
+      "passed": true,
+      "missing": []
+    },
+    {
+      "label": "visible-final-source-sha256-json",
+      "argv": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "docs/testing/runs/20261128-shim-experiment-implementation/final-source-sha256.json"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "label": "visible-policy-red-log",
+      "argv": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "docs/testing/runs/20261128-shim-experiment-implementation/policy-red.log"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "label": "visible-result-json",
+      "argv": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "docs/testing/runs/shim-preflight-UVQtKdAt/result.json"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "label": "frozen-sources-unchanged",
+      "passed": true
+    }
+  ],
+  "sourceManifest": "docs/testing/runs/20261128-shim-experiment-implementation/final-source-sha256.json",
+  "sourceManifestSha256": "a47aaca4390473984ff3d5973e8c6499e01eb87033586a1a3e9482eafab13f6b",
+  "passed": true
+}

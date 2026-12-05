@@ -1,0 +1,19 @@
+{
+  "cgroupMounts": [
+    "418 389 0:28 / /sys/fs/cgroup ro,nosuid,nodev,noexec,relatime master:8 - cgroup2 cgroup2 rw,nsdelegate,memory_recursiveprot"
+  ],
+  "currentCgroup": "0::/system.slice/dsh-web.service",
+  "currentCgroupHardLimits": {
+    "cpu.max": "max 100000",
+    "memory.max": "max",
+    "memory.swap.max": "max",
+    "pids.max": "4652"
+  },
+  "delegatedExperimentCgroup": false,
+  "delegationReason": "No task-owned writable cgroup capability was supplied; GUI service is never reused",
+  "systemBus": {
+    "exitCode": 1,
+    "stderr": "Failed to connect to system scope bus via local transport: No data available\n",
+    "stdout": ""
+  }
+}

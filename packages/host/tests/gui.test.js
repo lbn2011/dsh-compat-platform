@@ -124,7 +124,8 @@ test('readOptions applies defaults and resolves the envelope path', () => {
 })
 
 test('readOptions refuses a config that cannot name an envelope', () => {
-  for (const bad of [undefined, null, [], 'x', {}, { envelopePath: '' }, { envelopePath: 7 }]) {
+  assert.equal(readOptions({}).envelopePath, null)
+  for (const bad of [null, [], 'x', { envelopePath: '' }, { envelopePath: 7 }]) {
     assert.throws(() => readOptions(bad), TypeError)
   }
   assert.throws(() => readOptions({ envelopePath: 'a.json', pagePath: 'relative' }), TypeError)
@@ -246,13 +247,14 @@ test('allowedAuthorities covers the bind address and the localhost name only', (
   assert.deepEqual([...allowedAuthorities('10.0.0.7', 41234)], ['10.0.0.7:41234'])
 })
 
-test('a missing envelope is refused on both routes with a closed reason', async (t) => {
+test('shell loads with a missing envelope and legacy JSON returns a closed reason', async (t) => {
   const { dir } = await envelopeFile(t, clearEnvelope())
   const carrier = makeCarrier()
   apply(carrier.ctx, { envelopePath: join(dir, 'absent.json') })
 
-  for (const path of [DEFAULT_PAGE_PATH, DEFAULT_ENVELOPE_PATH]) {
-    const state = await call(carrier.routes.get(path), makeRequest())
+  assert.equal((await call(carrier.routes.get(DEFAULT_PAGE_PATH), makeRequest())).status, 200)
+  {
+    const state = await call(carrier.routes.get(DEFAULT_ENVELOPE_PATH), makeRequest())
     assert.equal(state.status, 503)
     assert.equal(state.headers['content-type'], 'application/json; charset=utf-8')
     assert.deepEqual(JSON.parse(bodyText(state)), {
@@ -267,7 +269,7 @@ test('a non-JSON envelope is refused, not rendered', async (t) => {
   const carrier = makeCarrier()
   apply(carrier.ctx, { envelopePath: file })
 
-  const state = await call(carrier.routes.get(DEFAULT_PAGE_PATH), makeRequest())
+  const state = await call(carrier.routes.get(DEFAULT_ENVELOPE_PATH), makeRequest())
   assert.equal(state.status, 503)
   assert.equal(JSON.parse(bodyText(state)).reason, 'ENVELOPE_NOT_JSON')
 })
