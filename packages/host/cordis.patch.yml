@@ -1,0 +1,3 @@
+- insert:
+    - id: 'dsh-compat-diagnostics-ui:workbench'
+      name: 'dsh-compat-diagnostics-ui'

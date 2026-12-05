@@ -19,7 +19,8 @@
   },
   "files": [
     "src/",
-    "README.md"
+    "README.md",
+    "cordis.patch.yml"
   ],
   "dsh": {
     "client": {
@@ -27,6 +28,9 @@
       "inject": [
         "@deepseek-ai/dsh-client-ui-settings"
       ]
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
     }
   },
   "scripts": {
@@ -45,9 +49,15 @@
     "puppeteer-core": "^23.11.1"
   },
   "peerDependenciesMeta": {
-    "@dsh-compat/config-check": { "optional": true },
-    "dsh-compat-platform": { "optional": true },
-    "dsh-compat-spec": { "optional": true },
+    "@dsh-compat/config-check": {
+      "optional": true
+    },
+    "dsh-compat-platform": {
+      "optional": true
+    },
+    "dsh-compat-spec": {
+      "optional": true
+    },
     "dsh-compat-repair": {
       "optional": true
     },
